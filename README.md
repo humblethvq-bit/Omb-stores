@@ -4,61 +4,40 @@ Only My Brothers — phone shop, accessories and repairs website for
 Kasoa Danchira, Mataheko Junction, Ghana.
 
 ## Getting started
-
 Requires Node.js 18+.
-
 ```bash
 npm install
 npm run dev
 ```
-
 Then open the URL Vite prints (usually `http://localhost:5173`).
 
 ## Build for production
-
 ```bash
 npm run build
 npm run preview
 ```
-
-`npm run build` outputs a static site to `dist/`, which can be
-deployed to any static host (Netlify, Vercel, GitHub Pages, cPanel,
-etc.).
+`npm run build` outputs a static site to `dist/`, deployable to static hosts.
 
 ## Project structure
-
 ```
-index.html              Vite entry HTML
-src/
-  main.jsx               Mounts the React app
-  index.css               Tailwind entry point
-  OMBStores.jsx          The entire site (all pages/components)
-public/
-  images/products/       Drop real product photos here
-tailwind.config.js
-postcss.config.js
-vite.config.js
-package.json
+index.html
+src/main.jsx
+src/index.css
+src/OMBStores.jsx
+public/images/products/
+supabase/schema.sql
+supabase/README.md
+SECURITY.md
 ```
 
-## Editing site content
+## Editing content
+Edit `src/OMBStores.jsx`:
+- contact config and WhatsApp number
+- `PRODUCTS` catalogue
+- `REPAIR_SERVICES`
 
-Open `src/OMBStores.jsx`. Near the top of the file:
+## Current commerce flow
+Ordering, repair booking and installment enquiries currently route through WhatsApp. The cart persists in browser `localStorage`. There is no backend wired into the public app yet.
 
-- **Contact details, WhatsApp number, address** — the config
-  constants at the very top of the file.
-- **`SITE_URL`, `SOCIAL_LINKS`, `GOOGLE_MAPS_QUERY`, `OPENING_HOURS`**
-  — fill these in once confirmed; until then they're safely left
-  blank/null rather than guessed.
-- **`PRODUCTS`** — the full product catalog. Add `image`/`images`
-  paths once real photos are in `public/images/products/`.
-- **`REPAIR_SERVICES`** — list of repair services shown on the
-  Repairs page.
-
-## Notes
-
-- All ordering, repair booking, and installment enquiries route
-  through WhatsApp — there is no backend yet. See the "Future
-  backend readiness" notes inside `OMBStores.jsx` for how the data
-  shapes are already structured to support one later.
-- The cart persists in the browser via `localStorage`.
+## Supabase foundation
+See `supabase/README.md` for setup and `supabase/schema.sql` for the initial database/RLS schema. This starter is not yet connected to the frontend. Never commit the Supabase service-role key.
