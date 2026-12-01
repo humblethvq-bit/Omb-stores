@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from "react";
+import Admin from "./Admin.jsx";
 import {
   ShoppingCart, Search, Menu, X, MessageCircle, Phone, MapPin, Mail, Clock,
   Star, ChevronRight, ChevronDown, Plus, Minus, Trash2, Wrench, Smartphone,
@@ -444,7 +445,7 @@ function useCart() {
    Keeps every page addressable by URL (#/shop, #/product/OMB0001)
    without adding a router dependency the sandbox may not have.
 ============================================================ */
-const ROUTES = ["home", "shop", "phones", "accessories", "repairs", "installments", "about", "contact", "cart", "product", "privacy", "terms"];
+const ROUTES = ["home", "shop", "phones", "accessories", "repairs", "installments", "about", "contact", "cart", "product", "privacy", "terms", "admin"];
 
 function parseHash() {
   const raw = (window.location.hash || "#/").replace(/^#\/?/, "");
@@ -1896,6 +1897,8 @@ export default function App() {
   else if (page === "privacy") content = <Privacy />;
   else if (page === "terms") content = <Terms />;
   else content = <Home go={go} openProduct={openProduct} addToCart={handleAddToCart} />;
+
+  if (page === "admin") return <Admin />;
 
   return (
     <div style={{ background: C.ink, minHeight: "100vh", fontFamily: "'Inter', sans-serif" }} className="antialiased">
