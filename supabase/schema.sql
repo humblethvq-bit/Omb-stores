@@ -80,29 +80,35 @@ $$;
 revoke all on function public.is_omb_admin() from public;
 grant execute on function public.is_omb_admin() to authenticated;
 
+drop policy if exists "Admins can read their admin record" on public.admin_users;
 create policy "Admins can read their admin record"
 on public.admin_users for select to authenticated
 using (user_id = (select auth.uid()));
 
+drop policy if exists "Public can view active catalogue" on public.products;
 create policy "Public can view active catalogue"
 on public.products for select to anon, authenticated
 using (active = true);
 
+drop policy if exists "Admins manage products" on public.products;
 create policy "Admins manage products"
 on public.products for all to authenticated
 using (public.is_omb_admin())
 with check (public.is_omb_admin());
 
+drop policy if exists "Admins view and manage orders" on public.orders;
 create policy "Admins view and manage orders"
 on public.orders for all to authenticated
 using (public.is_omb_admin())
 with check (public.is_omb_admin());
 
+drop policy if exists "Admins view and manage order items" on public.order_items;
 create policy "Admins view and manage order items"
 on public.order_items for all to authenticated
 using (public.is_omb_admin())
 with check (public.is_omb_admin());
 
+drop policy if exists "Admins view and manage repair bookings" on public.repair_bookings;
 create policy "Admins view and manage repair bookings"
 on public.repair_bookings for all to authenticated
 using (public.is_omb_admin())
