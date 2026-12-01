@@ -23,11 +23,24 @@ async function signIn(email, password) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error_description || data.msg || data.message || "Sign-in failed.");
-  const session = { access_token: data.access_token, refresh_token: data.refresh_token, user: data.user };
+  const session = { access_token: data.access_token, refresh_token: data.refresh_token, user: data.user, expires_at: Date.now() + (data.expires_in || 3600) * 1000 };
   saveSession(session);
   return session;
 }
+async function refreshSession(session) {
+  if (!session?.refresh_token || !configReady()) return session;
+  if (session.expires_at && session.expires_at > Date.now() + 60000) return session;
+  const res = await fetch(`${URL}/auth/v1/token?grant_type=refresh_token`, {
+    method: "POST", headers: headers(), body: JSON.stringify({ refresh_token: session.refresh_token })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { saveSession(null); return null; }
+  const updated = { access_token: data.access_token, refresh_token: data.refresh_token, user: data.user || session.user, expires_at: Date.now() + (data.expires_in || 3600) * 1000 };
+  saveSession(updated);
+  return updated;
+}
 async function isAdmin(session) {
+  session = await refreshSession(session);
   if (!session?.access_token || !session?.user?.id) return false;
   const res = await fetch(`${URL}/rest/v1/admin_users?select=user_id&user_id=eq.${encodeURIComponent(session.user.id)}`, {
     headers: headers(session.access_token)
@@ -42,4 +55,4 @@ async function signOut(session) {
   }
   saveSession(null);
 }
-export { configReady, getSession, signIn, isAdmin, signOut };
+export { configReady, getSession, signIn, isAdmin, signOut, refreshSession };
